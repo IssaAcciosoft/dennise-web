@@ -178,3 +178,11 @@ los anteriores (`logo-ev-principal.png` y `logo-ev-secundario.png`, retirados):
 - Partner nuevo: **Madrazo & Rosales Abogados** (madrazorosales.com): «Despacho de abogados
   especializado en litigio y consultoría en materia penal, civil, mercantil y amparo.» Logo del
   vectorial (`_originales/recursos-2026-11/`), fondo transparente.
+
+## Actualización 03/12/2026
+
+- Everardo Corona: ya no aparece como cofundador de Empoderando Voces (cargo «Embajador de México
+  en retiro»; quitado el párrafo sobre Empoderando Voces, queda la frase de su perspectiva
+  estratégica).
+- Madrazo & Rosales: logo en blanco sobre su azul marino y enlace a su web (madrazorosales.com,
+  pestaña nueva).

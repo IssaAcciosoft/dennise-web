@@ -7,8 +7,9 @@
  * Logos sobre tarjetas claras, todos en una caja del mismo alto (object-fit: contain, sin
  * deformar). El de Poplavsky tiene fondo negro: va sobre su propia placa negra dentro de la
  * tarjeta. Ariel Noriega es una persona: ficha con retrato circular, como el equipo.
- * Madrazo & Rosales (24/11/2026): logo recortado del vectorial _originales/recursos-2026-11/
- *   madrazo-rosales-logo-vectorial.pdf, con fondo transparente; texto de su web (madrazorosales.com).
+ * Madrazo & Rosales (24/11/2026; en azul y con enlace a su web, 03/12/2026): logo en blanco
+ *   recortado del vectorial _originales/recursos-2026-11/madrazo-rosales-logo-vectorial.pdf sobre
+ *   su azul marino (#182838); texto de su web (madrazorosales.com).
  * Imágenes: scripts/prepare-recursos-2026-10.mjs (De la Flor, Espiga, «Bienvenido / Welcome!»,
  * Ariel Noriega) y scripts/prepare-web-anterior-images.mjs (Poplavsky).
  */
@@ -20,7 +21,7 @@ import Icon from '../ui/Icon.astro';
 import Photo from '../ui/Photo.astro';
 import deLaFlor from '~/assets/img/partners/de-la-flor-abogados.png';
 import espiga from '~/assets/img/partners/espiga-exports.png';
-import madrazoRosales from '~/assets/img/partners/madrazo-rosales.png';
+import madrazoRosales from '~/assets/img/partners/madrazo-rosales-blanco.png';
 import bienvenido from '~/assets/img/partners/bienvenido-welcome.png';
 import poplavsky from '~/assets/img/poplavsky-logo.jpg';
 import ariel from '~/assets/img/partners/ariel-noriega.jpg';
@@ -32,10 +33,13 @@ type Partner = {
   text: string;
   /** Logo con fondo propio oscuro (Poplavsky). */
   dark?: boolean;
+  /** Color de fondo de la caja del logo (Madrazo & Rosales: su azul marino, logo en blanco). */
+  plate?: string;
   /** Ancho máximo del logo (compensa el peso visual de cada uno; por defecto 12rem). */
   maxW?: string;
   kicker?: string;
-  link?: { href: string; label: string };
+  /** Enlace; `external`: web del partner, en pestaña nueva. */
+  link?: { href: string; label: string; external?: boolean };
 };
 
 const partners: Partner[] = [
@@ -51,7 +55,9 @@ const partners: Partner[] = [
     logo: madrazoRosales,
     alt: 'Logotipo de Madrazo & Rosales Abogados',
     maxW: '12rem',
+    plate: '#182838',
     text: 'Despacho de abogados especializado en litigio y consultoría en materia penal, civil, mercantil y amparo.',
+    link: { href: 'https://madrazorosales.com/', label: 'madrazorosales.com', external: true },
   },
   {
     name: 'Espiga Exports',
@@ -83,7 +89,10 @@ const partners: Partner[] = [
       {
         partners.map((p) => (
           <li class="partner-card" data-reveal>
-            <div class:list={['partner-logo', { 'partner-logo--dark': p.dark }]} style={p.maxW ? `--logo-w:${p.maxW}` : undefined}>
+            <div
+              class:list={['partner-logo', { 'partner-logo--dark': p.dark, 'partner-logo--plate': p.plate }]}
+              style={[p.maxW && `--logo-w:${p.maxW}`, p.plate && `--plate:${p.plate}`].filter(Boolean).join(';') || undefined}
+            >
               <Picture
                 src={p.logo}
                 alt={p.alt}
@@ -98,9 +107,12 @@ const partners: Partner[] = [
             {p.kicker && <p class="partner-kicker">{p.kicker}</p>}
             <p class="partner-text">{p.text}</p>
             {p.link && (
-              <a class="partner-link" href={p.link.href}>
-                <span>{p.link.label}</span>
-                <Icon name="arrow" />
+              <a class="partner-link" href={p.link.href} {...(p.link.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                <span>
+                  {p.link.label}
+                  {p.link.external && <span class="visually-hidden"> (se abre en una pestaña nueva)</span>}
+                </span>
+                <Icon name={p.link.external ? 'external' : 'arrow'} />
               </a>
             )}
           </li>
@@ -152,6 +164,7 @@ const partners: Partner[] = [
   }
   /* Poplavsky (logo sobre negro): misma caja clara que las demás, con su placa negra dentro. */
   .partner-logo--dark { padding: .75rem; }
+  .partner-logo--plate { background: var(--plate); border-color: transparent; }
   .partner-logo--dark :global(img) { border-radius: 8px; }
   .partner-logo :global(picture) { display: contents; }
   /* Alto máximo explícito (un % no se resuelve en la fila automática de la rejilla). */
