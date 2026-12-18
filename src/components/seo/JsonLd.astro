@@ -4,6 +4,8 @@
  * «DG Gestores y Abogados», con email, teléfono y dirección), Person (fundadora) y WebPage.
  * Solo hechos de docs/contenido.md: sin idiomas (knowsLanguage) ni zona de servicio
  * (areaServed) hasta que la cliente los confirme. El NIE NUNCA va aquí (solo páginas legales).
+ * knowsAbout y las credenciales de Denisse (18/12/2026, visibilidad en buscadores y asistentes de
+ * IA): los mismos hechos que ya publican el aviso legal y Conóceme.
  */
 import { getImage } from 'astro:assets';
 import { SITE, PHONE, SOCIALS, EMAIL, OFFICE } from '~/data/site';
@@ -79,6 +81,18 @@ const graph = {
       hasMap: OFFICE.mapsUrl,
       ...(allAmounts.length ? { priceRange: `${formatAmount(minAmount)} € – ${formatAmount(maxAmount)} €` } : {}),
       sameAs,
+      knowsAbout: [
+        'Extranjería',
+        'Asesoría migratoria',
+        'Arraigo',
+        'Reagrupación familiar',
+        'Nacionalidad española',
+        'Gestión administrativa',
+        'Homologación y equivalencia de títulos universitarios',
+        'Derecho internacional',
+        'Derechos humanos',
+        'Apertura de empresas en España, México y Dubái',
+      ],
       founder: { '@id': `${home}#denisse` },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -113,6 +127,23 @@ const graph = {
       url: absoluteUrl('/conoceme/', site),
       image: portraitUrl,
       sameAs,
+      memberOf: {
+        '@type': 'Organization',
+        name: 'Ilustre Colegio Oficial de Gestores Administrativos de Madrid',
+      },
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Gestora administrativa colegiada n.º 4008 (Ilustre Colegio Oficial de Gestores Administrativos de Madrid)',
+          credentialCategory: 'Colegiación profesional',
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Licenciatura en Derecho, abogada titulada en México (cédula profesional n.º 11982479)',
+          credentialCategory: 'Título profesional',
+        },
+      ],
+      knowsAbout: ['Derecho internacional', 'Extranjería', 'Movilidad internacional', 'Derechos humanos', 'Gestión administrativa'],
       alumniOf: [
         { '@type': 'CollegeOrUniversity', name: 'Universidad TecMilenio' },
         { '@type': 'CollegeOrUniversity', name: 'California Western School of Law' },
