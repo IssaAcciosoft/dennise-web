@@ -186,3 +186,8 @@ los anteriores (`logo-ev-principal.png` y `logo-ev-secundario.png`, retirados):
   estratégica).
 - Madrazo & Rosales: logo en blanco sobre su azul marino y enlace a su web (madrazorosales.com,
   pestaña nueva).
+
+## Actualización 18/12/2026
+
+- Everardo Corona se quita del equipo (petición de la cliente). En Conóceme quedan Denisse y
+  Stephanie; en escritorio, la ficha de Stephanie ocupa todo el ancho, como la de Denisse.

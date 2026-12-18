@@ -4,7 +4,7 @@
  * misión y Nuestros valores (web anterior, docs/web-anterior.md §3, tal cual con sus correcciones
  * ortográficas §8), «Nuestro equipo» (docs/cambios-2026-10.md §3) y «Partners» (§4,
  * components/about/Partners.astro; sustituye al bloque «Partner en Dubái»).
- * Fotos: Everardo y Stephanie, recortes de _originales/web-anterior/
+ * Fotos: Stephanie, recorte de _originales/web-anterior/
  * (scripts/prepare-web-anterior-images.mjs); Denisse, de _originales/recursos-2026-10/
  * (scripts/prepare-recursos-2026-10.mjs).
  * Componente independiente: no toca el bloque principal de /conoceme/.
@@ -13,9 +13,8 @@ import type { ImageMetadata } from 'astro';
 import { SITE } from '~/data/site';
 import Photo from '../ui/Photo.astro';
 import Partners from './Partners.astro';
-// Denisse: foto nueva del despacho (docs/cambios-2026-10.md §3); Everardo y Stephanie, las de antes.
+// Denisse: foto nueva del despacho (docs/cambios-2026-10.md §3); Stephanie, la de antes.
 import denisse from '~/assets/img/equipo/denisse-despacho.jpg';
-import everardo from '~/assets/img/equipo/everardo-corona.jpg';
 import stephanie from '~/assets/img/equipo/stephanie-gonzalez.jpg';
 
 const values = [
@@ -27,7 +26,7 @@ const values = [
 ];
 
 // «Nuestro equipo»: textos y cargos nuevos, tal cual (docs/cambios-2026-10.md §3; sustituyen a
-// los de la web antigua). Everardo Corona NO aparece como cofundador de nada.
+// los de la web antigua). Everardo Corona ya no aparece en el equipo (la cliente, 18/12/2026).
 // (Ficha sin foto: iniciales en el mismo círculo que los retratos, si algún miembro no tiene foto.)
 type Member = {
   name: string;
@@ -48,16 +47,6 @@ const team: Member[] = [
     bio: [
       'Denisse González es fundadora y presidenta de DG, firma que creó y dirige, liderando su visión, estrategia y desarrollo. Especializada en Derecho Internacional, cuenta con experiencia en asuntos jurídicos, movilidad internacional y relaciones institucionales.',
       'Su trayectoria se caracteriza por una visión estratégica, vocación internacional y compromiso con ofrecer soluciones claras, eficaces y orientadas a resultados. Asimismo, es cofundadora de Empoderando Voces, iniciativa internacional dedicada a la promoción de la dignidad humana, los derechos humanos y el fortalecimiento de las comunidades.',
-    ],
-  },
-  {
-    name: 'Everardo Corona',
-    role: 'Embajador de México en retiro',
-    photo: everardo,
-    alt: 'Retrato de Everardo Corona con traje oscuro y corbata',
-    bio: [
-      'Everardo Corona, Embajador de México en retiro, desarrolló su trayectoria en el ámbito diplomático y fue representante de México en España. Actualmente colabora con DG, aportando su experiencia en relaciones diplomáticas, institucionales y empresariales internacionales.',
-      'Su experiencia y trayectoria aportan una perspectiva estratégica al desarrollo de proyectos y alianzas con instituciones y socios internacionales.',
     ],
   },
   {
@@ -296,8 +285,8 @@ const team: Member[] = [
     .member-photo--initials span { font-size: 3.4rem; }
   }
   /* Escritorio: Denisse (fundadora) a todo el ancho, con sus dos párrafos en dos columnas para
-     no alargar las líneas; Everardo y Stephanie, debajo, en dos columnas. Con tres fichas en una
-     rejilla de 2 quedaba Stephanie sola y una celda vacía a su lado. */
+     no alargar las líneas; el resto, debajo, en dos columnas. Si la última ficha queda sola en su
+     fila (número par de fichas), ocupa también todo el ancho, sin una celda vacía al lado. */
   @media (min-width: 1024px) {
     .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .member:first-child {
@@ -305,7 +294,9 @@ const team: Member[] = [
       padding-bottom: clamp(2rem, 4vw, 3rem);
       border-bottom: 1px solid var(--c-line);
     }
-    .member:first-child .member-bio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem clamp(2rem, 4vw, 3.5rem); }
+    .member:first-child .member-bio,
+    .member:last-child:nth-child(even) .member-bio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem clamp(2rem, 4vw, 3.5rem); }
+    .member:last-child:nth-child(even) { grid-column: 1 / -1; }
   }
 
 </style>
